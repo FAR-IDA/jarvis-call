@@ -161,7 +161,7 @@ export class LiveCall {
     }
 
     let r;
-    try { r = await api(this.x, { a: 'callstart', c: this.c }); }
+    try { r = await api(this.x, { a: 'callstart', code: this.c }); }
     catch (e) { this.stopMic(); this.closeCtx(); this.setState('error', 'I can\'t reach Jarvis. Check your internet, then tap again.'); return false; }
     if (!r || !r.ok) {
       this.stopMic(); this.closeCtx();
